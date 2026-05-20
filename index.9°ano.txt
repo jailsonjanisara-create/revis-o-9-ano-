@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudo Dirigido: Ásia e Oriente Médio</title>
+    <style>
+        /* --- ESTILIZAÇÃO E DESIGN TOKENS (CSS) --- */
+        :root {
+            --primary-color: #1a252f;
+            --primary-light: #2c3e50;
+            --secondary-color: #16a085;
+            --accent-color: #d35400;
+            --bg-color: #f4f6f7;
+            --text-color: #2c3e50;
+            --text-muted: #7f8c8d;
+            --card-bg: #ffffff;
+            --correct-color: #2ecc71;
+            --wrong-color: #e74c3c;
+            --border-radius: 12px;
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-bottom: 3rem;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 1.5rem auto 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* --- MENUS E ABAS --- */
+        .tabs-container {
+            display: flex;
+            justify-content: space-around;
+            background: #fff;
+            border-radius: var(--border-radius);
+            padding: 0.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            padding: 1rem 0.5rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all var(--transition-speed) ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .tab-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .tab-btn:hover {
+            color: var(--secondary-color);
+            background-color: #f8fafc;
+        }
+
+        .tab-btn.active {
+            color: #fff;
+            background-color: var(--secondary-color);
+        }
+
+        /* --- CONTEÚDOS DAS ABAS --- */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- CARTÕES DE RESOLUÇÃO INTERATIVOS (ABA 1) --- */
+        .instrucao-aba1 {
+            background-color: #e8f8f5;
+            color: #16a085;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 1px solid #a3e4d7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .resolucao-card {
+            background: var(--card-bg);
+            border-left: 6px solid var(--secondary-color);
+            padding: 1.5rem 1.75rem;
+            margin-bottom: 1rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.04);
+            border-top: 1px solid #edf2f7;
+            border-right: 1px solid #edf2f7;
+            border-bottom: 1px solid #edf2f7;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .resolucao-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+            border-color: #cbd5e1;
+        }
+
+        .resolucao-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .resolucao-card h3 {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin: 0;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .resolucao-card .toggle-icon {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+        }
+
+        .resolucao-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0, 1, 0, 1), opacity 0.25s ease, margin-top 0.25s ease;
+            opacity: 0;
+            margin-top: 0;
+        }
+
+        /* Estado Ativo/Expandido do Cartão */
+        .resolucao-card.active {
+            background: #fafbfc;
+        }
+
+        .resolucao-card.active .resolucao-body {
+            max-height: 2000px;
+            opacity: 1;
+            margin-top: 1.25rem;
+            transition: max-height 0.35s cubic-bezier(1, 0, 1, 0), opacity 0.3s ease, margin-top 0.3s ease;
+        }
+
+        .resolucao-card.active .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .resolucao-card p {
+            color: #4a5568;
+            font-size: 0.95rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .resolucao-subitem {
+            margin-left: 1rem;
+            margin-bottom: 1rem;
+            padding-left: 1rem;
+            border-left: 3px solid #e2e8f0;
+        }
+
+        .resolucao-subitem strong {
+            color: var(--primary-light);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .highlight-list {
+            background-color: #f2fcf9;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 0.75rem;
+            list-style-type: none;
+        }
+
+        .highlight-list li {
+            position: relative;
+            padding-left: 1.25rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .highlight-list li::before {
+            content: "•";
+            color: var(--secondary-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+            position: absolute;
+            left: 0;
+            top: -2px;
+        }
+
+        /* --- FLASHCARDS (ABA 2) --- */
+        .flashcard-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .flashcard {
+            width: 100%;
+            max-width: 550px;
+            height: 320px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            border-radius: var(--border-radius);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            border: 2px solid #e2e8f0;
+        }
+
+        .card-front {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .card-front h4 {
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .card-front p {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .card-back {
+            background: white;
+            color: var(--text-color);
+            transform: rotateY(180deg);
+            overflow-y: auto;
+            text-align: left;
+        }
+
+        .card-back h4 {
+            font-size: 0.9rem;
+            color: var(--accent-color);
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .card-back p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .card-tip {
+            margin-top: 1.5rem;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.6);
+            font-style: italic;
+        }
+
+        .flashcard-controls {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        /* --- QUIZ (ABA 3) --- */
+        .quiz-container {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-title {
+            font-size: 1.25rem;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .progress-indicator {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            background: #edf2f7;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+        }
+
+        .progress-bar-bg {
+            background-color: #edf2f7;
+            height: 6px;
+            width: 100%;
+            border-radius: 3px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            background-color: var(--secondary-color);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .option-btn {
+            background-color: #f8fafc;
+            border: 2px solid #e2e8f0;
+            padding: 0.9rem 1.25rem;
+            border-radius: var(--border-radius);
+            text-align: left;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-family: inherit;
+            color: var(--text-color);
+            transition: all 0.2s ease;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background-color: #f1f5f9;
+            border-color: #cbd5e1;
+            transform: translateX(4px);
+        }
+
+        .option-btn.correct {
+            background-color: #d1fae5 !important;
+            border-color: var(--correct-color) !important;
+            color: #065f46 !important;
+            font-weight: 600;
+        }
+
+        .option-btn.wrong {
+            background-color: #fee2e2 !important;
+            border-color: var(--wrong-color) !important;
+            color: #991b1b !important;
+        }
+
+        .explanation-box {
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: var(--border-radius);
+            padding: 1.25rem;
+            margin-top: 1.5rem;
+            display: none;
+        }
+
+        .explanation-box h5 {
+            color: #1e40af;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .explanation-box p {
+            font-size: 0.9rem;
+        }
+
+        .navigation-btns {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.4rem;
+            border-radius: var(--border-radius);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background-color: var(--primary-light);
+        }
+
+        .nav-btn:disabled {
+            background-color: #cbd5e1;
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .nav-btn-accent {
+            background-color: var(--secondary-color);
+        }
+
+        /* Resultados Finais */
+        .result-container {
+            text-align: center;
+            padding: 1.5rem 0;
+            display: none;
+        }
+
+        .result-score {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .result-feedback {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .restart-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0.9rem 1.8rem;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background var(--transition-speed);
+        }
+
+        .restart-btn:hover {
+            background-color: #d35400;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            header {
+                padding: 2rem 1rem;
+            }
+
+            header h1 {
+                font-size: 1.6rem;
+            }
+
+            .tabs-container {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .tab-btn {
+                font-size: 0.85rem;
+                padding: 0.75rem 0.25rem;
+            }
+
+            .resolucao-card {
+                padding: 1.25rem;
+            }
+
+            .flashcard {
+                height: 300px;
+            }
+
+            .navigation-btns {
+                flex-direction: column-reverse;
+            }
+
+            .nav-btn {
+                width: 100%;
+                padding: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Geografia e Geopolítica da Ásia</h1>
+        <p>Estudo Dirigido Interativo — Conteúdos e Exercícios do Quadro de Aula (Sudeste Asiático e Oriente Médio)</p>
+    </header>
+
+    <main>
+        
+        <!-- NAVEGAÇÃO POR ABAS -->
+        <div class="tabs-container">
+            <button class="tab-btn active" onclick="switchTab('resolucao')">
+                <svg viewBox="0 0 24 24"><path d="M19,3H5C3.89,3 3,3.89 3,5V19C3,20.1 3.89,21 5,21H19C20.1,21 21,20.1 21,19V5C21,3.89 20.1,3 19,3M19,19H5V5H19V19M17,11H7V9H17V11M17,15H7V13H17V15M14,17H7V16H14V17Z"/></svg>
+                Resolução do Quadro
+            </button>
+            <button class="tab-btn" onclick="switchTab('flashcards')">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                Flashcards
+            </button>
+            <button class="tab-btn" onclick="switchTab('quiz')">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                Quiz Interativo
+            </button>
+        </div>
+
+        <!-- ================= ABA 1: RESOLUÇÃO DAS QUESTÕES (OCULTAS POR PADRÃO) ================= -->
+        <div id="resolucao-tab" class="tab-content active">
+            
+            <div class="instrucao-aba1">
+                <svg style="width:20px;height:20px;" viewBox="0 0 24 24"><path fill="currentColor" d="M11,18H13V16H11V18M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,6A4,4 0 0,0 8,10H10A2,2 0 0,1 12,8A2,2 0 0,1 14,10C14,12 11,11.75 11,15H13C13,12.75 16,12.5 16,10A4,4 0 0,0 12,6Z"/></svg>
+                💡 Clique em qualquer pergunta abaixo para ler a resposta resolvida!
+            </div>
+            
+            <!-- Cartão 1 -->
+            <div class="resolucao-card" onclick="toggleResolucao(this)" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' ') toggleResolucao(this);">
+                <div class="resolucao-header">
+                    <h3>1. Caracterize os aspetos físicos do Sudeste Asiático.</h3>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="resolucao-body">
+                    <p>O <strong>Sudeste Asiático</strong> apresenta aspetos físicos singulares e marcantes:</p>
+                    <p><strong>Clima e Vegetação:</strong> Predomina o clima equatorial e tropical húmido, influenciado fortemente pelo regime de ventos de <strong>monções</strong> (verões muito chuvosos e invernos secos). Este clima suporta florestas tropicais densas e de elevadíssima biodiversidade.</p>
+                    <p><strong>Relevo e Hidrografia:</strong> Constituído por uma parte continental (Península da Indochina) e uma parte insular (arquipélagos da Indonésia e Filipinas). O relevo é predominantemente acidentado, com cadeias montanhosas jovens de origem recente.</p>
+                    <p><strong>Atividade Geológica:</strong> A região está situada no limite de várias placas tectónicas, integrando o chamado <strong>Círculo de Fogo do Pacífico</strong>. Isto resulta numa forte incidência de terramotos, tsunamis e erupções vulcânicas frequentes.</p>
+                </div>
+            </div>
+
+            <!-- Cartão 2 -->
+            <div class="resolucao-card" onclick="toggleResolucao(this)" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' ') toggleResolucao(this);">
+                <div class="resolucao-header">
+                    <h3>2. Dê as características das seguintes regiões Asiáticas:</h3>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="resolucao-body">
+                    <div class="resolucao-subitem">
+                        <strong>a) Oriente Médio (Médio Oriente):</strong>
+                        <p>Caracteriza-se pela predominância de climas áridos e semiáridos, escassez de água e solos secos. Do ponto de vista humano, é o berço histórico das grandes religiões monoteístas. Economicamente, abriga as maiores reservas mundiais de petróleo, gerando uma importância geopolítica e militar estratégica no globo.</p>
+                    </div>
+                    <div class="resolucao-subitem">
+                        <strong>b) Sul da Ásia:</strong>
+                        <p>É uma das áreas mais populosas do planeta (incluindo a Índia e o Paquistão). Apresenta uma forte dependência do clima de monções para a sua vasta atividade agrícola. É delimitada a norte pela imponente <strong>Cordilheira do Himalaia</strong>, que isola geograficamente o subcontinente indiano.</p>
+                    </div>
+                    <div class="resolucao-subitem">
+                        <strong>c) Ásia Oriental:</strong>
+                        <p>Região de grande relevância económica mundial, liderada pela China e pelo Japão. Apresenta uma vasta amplitude climática (desde o temperado até climas frios de montanha ou áridos no interior, como o Deserto de Gobi). Possui vastas planícies fluviais no leste, onde se concentra a esmagadora maioria da sua densa população.</p>
+                    </div>
+                    <div class="resolucao-subitem">
+                        <strong>d) Extremo Oriente:</strong>
+                        <p>Termo histórico e geográfico que se refere à faixa mais oriental do continente asiático (englobando o Japão, as Coreias, Taiwan, a leste da China e o extremo leste da Federação Russa). É marcado por um relevo montanhoso costeiro de origem vulcânica e por um extraordinário dinamismo industrial e tecnológico contemporâneo.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cartão 3 -->
+            <div class="resolucao-card" onclick="toggleResolucao(this)" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' ') toggleResolucao(this);">
+                <div class="resolucao-header">
+                    <h3>3. Comente sobre os aspetos físicos do Oriente Médio.</h3>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="resolucao-body">
+                    <p>O <strong>Oriente Médio</strong> é caracterizado por um quadro físico de grande adversidade natural:</p>
+                    <p><strong>Clima Predominante:</strong> Domínio do clima árido (desértico) e semiárido. As temperaturas de verão são extremamente elevadas e a amplitude térmica diária é muito acentuada nos desertos (como o Deserto da Arábia).</p>
+                    <p><strong>Relevo:</strong> Formado por vastos planaltos áridos interiores ladeados por cordilheiras montanhosas (como os Montes Zagros no Irão e os Montes Taurus na Turquia).</p>
+                    <p><strong>Hidrografia:</strong> É uma região marcadamente pobre em água doce. Os grandes eixos fluviais perenes que viabilizaram as civilizações agrícolas históricas são os rios <strong>Tigre e Eufrates</strong> (na antiga Mesopotâmia, atual Iraque) e o rio <strong>Jordão</strong>.</p>
+                </div>
+            </div>
+
+            <!-- Cartão 4 -->
+            <div class="resolucao-card" onclick="toggleResolucao(this)" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' ') toggleResolucao(this);">
+                <div class="resolucao-header">
+                    <h3>4. Comente sobre o estresse hídrico na região do Oriente Médio.</h3>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="resolucao-body">
+                    <p>O <strong>estresse hídrico</strong> (escassez severa de água doce utilizável) é um dos maiores desafios ecológicos e políticos do Oriente Médio:</p>
+                    <p><strong>Causas:</strong> Baixo índice de precipitação pluviométrica, altas taxas de evaporação e um crescimento demográfico e urbano acelerado, que multiplica a procura para consumo e irrigação agrícola.</p>
+                    <p><strong>Consequências Geopolíticas:</strong> A água funciona como um recurso estratégico tão vital quanto o petróleo. Há tensões permanentes pelo controlo das nascentes fluviais (como a Turquia que controla as fontes do Tigre e Eufrates, afetando a Síria e o Iraque; e as disputas em torno do Rio Jordão entre Israel, Jordânia e Palestina).</p>
+                    <p><strong>Soluções Adotadas:</strong> Investimento maciço em centrais de <strong>dessalinização da água do mar</strong> (especialmente nos países ricos do Golfo Pérsico, como a Arábia Saudita e os Emirados Árabes Unidos) e sistemas avançados de reutilização de águas residuais e irrigação gota a gota.</p>
+                </div>
+            </div>
+
+            <!-- Cartão 5 -->
+            <div class="resolucao-card" onclick="toggleResolucao(this)" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' ') toggleResolucao(this);">
+                <div class="resolucao-header">
+                    <h3>5. Descreva os aspetos económicos do Oriente Médio.</h3>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="resolucao-body">
+                    <p>A economia regional do Oriente Médio assenta em grandes contrastes e recursos naturais específicos:</p>
+                    <p><strong>Ouro Negro (Petróleo e Gás):</strong> A economia é historicamente dominada pela exploração e exportação de hidrocarbonetos. Países como a Arábia Saudita, Irão, Iraque, Kuwait e Emirados Árabes Unidos abrigam reservas gigantescas e são membros influentes da OPEP (Organização dos Países Exportadores de Petróleo).</p>
+                    <p><strong>Desigualdades e Diversificação:</strong> Coexistem países com PIB per capita elevadíssimo devido ao petróleo e nações com economias frágeis ou devastadas por guerras (como o Iémen e a Síria). Atualmente, nações do Golfo investem na transição para o turismo, tecnologia e finanças (ex: Dubai e Doha) prevendo o fim da era do petróleo.</p>
+                    <p><strong>Setor Primário Limitado:</strong> A agricultura é tecnicamente avançada em poucas áreas irrigadas (como em Israel), mas de forma geral é limitada pela aridez do solo.</p>
+                </div>
+            </div>
+
+            <!-- Cartão 6 -->
+            <div class="resolucao-card" onclick="toggleResolucao(this)" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' ') toggleResolucao(this);">
+                <div class="resolucao-header">
+                    <h3>6. Comente sobre os seguintes conflitos no Oriente Médio:</h3>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="resolucao-body">
+                    <div class="resolucao-subitem">
+                        <strong>a) Palestina x Israel:</strong>
+                        <p>Conflito histórico-territorial originado formalmente com a Partilha da Palestina proposta pela ONU em 1947 e a posterior criação do Estado de Israel em 1948. Envolve profundas disputas religiosas (controlo de locais sagrados como Jerusalém), geopolíticas (direito de soberania de um Estado Palestiniano livre) e humanitárias (refugiados de guerra e expansão de colonatos israelitas).</p>
+                    </div>
+                    <div class="resolucao-subitem">
+                        <strong>b) Guerra do Líbano:</strong>
+                        <p>O Líbano enfrentou uma violenta guerra civil multifacetada de 1975 a 1990, motivada por tensões demográficas e políticas entre as suas diferentes comunidades religiosas (cristãos, muçulmanos sunitas, xiitas e drusos) e a presença de milícias palestinianas. O país também sofreu intervenções militares externas recorrentes da Síria e de Israel.</p>
+                    </div>
+                    <div class="resolucao-subitem">
+                        <strong>c) Guerra do Irão (Guerra Irão-Iraque):</strong>
+                        <p>Conflito travado entre 1980 e 1988. Iniciou-se quando o Iraque (liderado por Saddam Hussein) invadiu o Irão pós-Revolução Islâmica, disputando o controlo da hidrovia de Shatt al-Arab e a hegemonia política sobre o Golfo Pérsico. O conflito terminou sem um vencedor claro após causar cerca de um milhão de mortes.</p>
+                    </div>
+                    <div class="resolucao-subitem">
+                        <strong>d) Guerra do Iraque:</strong>
+                        <p>Iniciada em 2003 com a invasão militar do Iraque por uma coligação liderada pelos Estados Unidos. A justificativa oficial apresentada foi a suposta posse de armas de destruição maciça por parte do regime de Saddam Hussein (o que nunca foi comprovado). Resultou na queda e execução de Saddam, mas mergulhou o país numa prolongada guerra civil e instabilidade que dura até hoje.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cartão 7 -->
+            <div class="resolucao-card" onclick="toggleResolucao(this)" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' ') toggleResolucao(this);">
+                <div class="resolucao-header">
+                    <h3>7. O que são os Curdos? Como eles vivem atualmente.</h3>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="resolucao-body">
+                    <p>Os <strong>Curdos</strong> constituem um grupo étnico e cultural de origem indo-europeia que habita de forma contínua a região montanhosa do Médio Oriente conhecida historicamente como Curdistão.</p>
+                    <p><strong>A Maior Nação sem Estado:</strong> Estima-se que sejam cerca de 30 a 40 milhões de indivíduos, sendo considerados o maior grupo étnico do mundo sem um território politicamente soberano ou Estado próprio oficializado.</p>
+                    <p><strong>Como Vivem Atualmente:</strong> O seu território histórico encontra-se fragmentado entre as fronteiras oficiais de quatro países: Turquia, Iraque, Síria e Irão.</p>
+                    <ul class="highlight-list">
+                        <li><strong>No Iraque:</strong> Conseguiram obter uma autonomia política e militar significativa reconhecida por lei (região autónoma do Curdistão Iraquiano).</li>
+                        <li><strong>Na Síria:</strong> Durante a guerra civil recente, estabeleceram uma zona de autogoverno de facto no norte do país (Rojava).</li>
+                        <li><strong>Na Turquia e Irão:</strong> Enfrentam graves restrições culturais, perseguições políticas constantes e conflitos armados periódicos por parte dos governos centrais, que temem qualquer tentativa de separação territorial.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ================= ABA 2: FLASHCARDS INTERATIVOS ================= -->
+        <div id="flashcards-tab" class="tab-content">
+            
+            <div class="flashcard-wrapper">
+                <p style="text-align: center; color: var(--text-muted); font-size: 0.95rem;">Clique no cartão para virá-lo e revelar a resposta.</p>
+                
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="card-front">
+                            <h4 id="flashcard-front-title">Flashcard 1</h4>
+                            <p id="flashcard-front-text">Carregando pergunta...</p>
+                            <span class="card-tip">Clique para virar 🔄</span>
+                        </div>
+                        <div class="card-back">
+                            <h4 id="flashcard-back-title">Resposta</h4>
+                            <p id="flashcard-back-text">Carregando resposta...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flashcard-controls">
+                    <button class="nav-btn" id="fc-prev-btn" onclick="prevCard()">Anterior</button>
+                    <span id="fc-counter" style="font-weight: 600; color: var(--primary-color);">1 / 10</span>
+                    <button class="nav-btn nav-btn-accent" id="fc-next-btn" onclick="nextCard()">Próximo</button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ================= ABA 3: QUIZ INTERATIVO ================= -->
+        <div id="quiz-tab" class="tab-content">
+            
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <span class="quiz-title">Quiz de Geografia Asiática</span>
+                    <span id="quiz-progress" class="progress-indicator">A carregar...</span>
+                </div>
+
+                <!-- Barra de Progresso -->
+                <div class="progress-bar-bg">
+                    <div id="progress-bar" class="progress-bar-fill"></div>
+                </div>
+
+                <!-- Painel da Questão -->
+                <div id="quiz-content">
+                    <div id="quiz-question" class="question"></div>
+                    <div id="quiz-options" class="options-container"></div>
+                    
+                    <!-- Caixa de Explicação/Feedback -->
+                    <div id="explanation-container" class="explanation-box">
+                        <h5 id="explanation-title"></h5>
+                        <p id="explanation-text"></p>
+                    </div>
+                </div>
+
+                <!-- Painel de Resultados (Oculto inicialmente) -->
+                <div id="result-box" class="result-container">
+                    <div class="result-score" id="score-display">0 / 0</div>
+                    <div class="result-feedback" id="feedback-message">Excelente desempenho!</div>
+                    <button class="restart-btn" onclick="restartQuiz()">Reiniciar Questionário</button>
+                </div>
+
+                <!-- Botões de Navegação -->
+                <div class="navigation-btns" id="quiz-navigation">
+                    <button id="prev-btn" class="nav-btn" onclick="prevQuestion()" disabled>Anterior</button>
+                    <button id="next-btn" class="nav-btn nav-btn-accent" onclick="nextQuestion()">Avançar</button>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+        // --- CONTROLO GERAL DE ABAS ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            const targetBtn = Array.from(document.querySelectorAll('.tab-btn')).find(btn => btn.outerHTML.includes(tabId));
+            if (targetBtn) targetBtn.classList.add('active');
+            
+            document.getElementById(tabId + '-tab').classList.add('active');
+
+            if (tabId === 'flashcards') {
+                const fc = document.querySelector('.flashcard');
+                if (fc) fc.classList.remove('flipped');
+                loadFlashcard();
+            }
+        }
+
+        // --- SISTEMA DE ACORDEÃO (ABA 1) ---
+        function toggleResolucao(card) {
+            card.classList.toggle('active');
+        }
+
+        // --- SISTEMA DE FLASHCARDS (DADOS E LOGICA) ---
+        const flashcardsData = [
+            {
+                q: "Qual o elemento climático que mais influencia a agricultura no Sul e Sudeste da Ásia?",
+                a: "O regime de ventos de monções, que causa invernos extremamente secos e verões marcados por chuvas torrenciais e inundações periódicas."
+            },
+            {
+                q: "Por que o Sudeste Asiático apresenta uma intensa atividade vulcânica e sísmica?",
+                a: "Porque se localiza no Círculo de Fogo do Pacífico, uma zona de encontro e choque entre várias placas tectónicas ativas."
+            },
+            {
+                q: "Qual recurso natural é a base da geopolítica e economia do Oriente Médio?",
+                a: "O petróleo (juntamente com o gás natural). A região abriga as maiores reservas do planeta, gerando riqueza para alguns países e disputas geopolíticas externas."
+            },
+            {
+                q: "Quais são as duas principais bacias hidrográficas do Oriente Médio?",
+                a: "A bacia dos rios Tigre e Eufrates (na antiga Mesopotâmia) e a bacia do rio Jordão, cruciais para a sobrevivência regional."
+            },
+            {
+                q: "Por que ocorre o estresse hídrico no Oriente Médio?",
+                a: "Pela conjugação de climas áridos (falta de chuvas), altas taxas de evaporação, crescimento demográfico acelerado e grande consumo na irrigação agrícola."
+            },
+            {
+                q: "Qual a origem do conflito histórico entre Israelitas e Palestinianos?",
+                a: "A partilha da Palestina proposta pela ONU em 1947 e a criação do Estado de Israel em 1948, gerando disputas territoriais, religiosas e sobre os refugiados."
+            },
+            {
+                q: "O que desencadeou a Guerra do Irão (Irão-Iraque) em 1980?",
+                a: "A invasão militar pelo Iraque de Saddam Hussein para controlar a hidrovia de Shatt al-Arab e travar a influência da Revolução Islâmica iraniana."
+            },
+            {
+                q: "Qual foi a alegação para a invasão americana ao Iraque em 2003?",
+                a: "A falsa acusação de que o regime de Saddam Hussein possuía e desenvolvia armas de destruição maciça."
+            },
+            {
+                q: "Quem são os Curdos?",
+                a: "Eles constituem a maior nação (grupo étnico-cultural) sem Estado soberano no mundo, com cerca de 30 a 40 milhões de pessoas."
+            },
+            {
+                q: "Onde residem os Curdos atualmente?",
+                a: "O seu território histórico (Curdistão) está fragmentado entre as fronteiras da Turquia, Síria, Iraque e Irão."
+            }
+        ];
+
+        let currentCardIdx = 0;
+
+        function flipCard(cardEl) {
+            cardEl.classList.toggle('flipped');
+        }
+
+        function loadFlashcard() {
+            const data = flashcardsData[currentCardIdx];
+            document.getElementById("flashcard-front-title").textContent = `Flashcard ${currentCardIdx + 1}`;
+            document.getElementById("flashcard-front-text").textContent = data.q;
+            
+            document.getElementById("flashcard-back-title").textContent = "Explicação Geográfica";
+            document.getElementById("flashcard-back-text").textContent = data.a;
+            
+            document.getElementById("fc-counter").textContent = `${currentCardIdx + 1} / ${flashcardsData.length}`;
+            
+            document.getElementById("fc-prev-btn").disabled = currentCardIdx === 0;
+            document.getElementById("fc-next-btn").disabled = currentCardIdx === flashcardsData.length - 1;
+        }
+
+        function nextCard() {
+            if (currentCardIdx < flashcardsData.length - 1) {
+                const fc = document.querySelector('.flashcard');
+                fc.classList.remove('flipped');
+                setTimeout(() => {
+                    currentCardIdx++;
+                    loadFlashcard();
+                }, 150);
+            }
+        }
+
+        function prevCard() {
+            if (currentCardIdx > 0) {
+                const fc = document.querySelector('.flashcard');
+                fc.classList.remove('flipped');
+                setTimeout(() => {
+                    currentCardIdx--;
+                    loadFlashcard();
+                }, 150);
+            }
+        }
+
+
+        // --- LOGICA DO QUIZ DE 10 QUESTÕES ---
+        const quizData = [
+            {
+                question: "1. Qual das alternativas abaixo caracteriza corretamente os aspetos físicos do Sudeste Asiático?",
+                options: [
+                    "Presença marcante de climas áridos frios, com vegetação de tundra e ausência de relevo vulcânico.",
+                    "Domínio de clima equatorial/tropical com florestas húmidas, relevo acidentado e forte atividade sísmica por integrar o Círculo de Fogo.",
+                    "Prevalência de planícies semiáridas sem rios perenes e livres de tremores de terra.",
+                    "Relevo geologicamente muito antigo e plano, coberto por vegetação mediterrânica homogénea."
+                ],
+                correctIndex: 1,
+                explanation: "O Sudeste Asiático é marcado por florestas equatoriais densas, clima influenciado pelas monções e relevo instável localizado sobre placas tectónicas ativas."
+            },
+            {
+                question: "2. Qual cordilheira montanhosa funciona como uma barreira física que delimita a região do Sul da Ásia a norte?",
+                options: [
+                    "Os Montes Urais.",
+                    "A Cordilheira dos Andes.",
+                    "A Cordilheira do Himalaia.",
+                    "Os Montes Zagros."
+                ],
+                correctIndex: 2,
+                explanation: "O Himalaia ergue-se no norte do Sul da Ásia (subcontinente indiano), funcionando como uma barreira geográfica e climática impenetrável."
+            },
+            {
+                question: "3. O Oriente Médio é fisicamente caracterizado pelo predomínio de qual tipo de clima?",
+                options: [
+                    "Clima polar e subpolar.",
+                    "Clima temperado marítimo com chuvas constantes o ano inteiro.",
+                    "Clima tropical húmido de savana.",
+                    "Clima árido e semiárido, marcado por elevados índices de evapotranspiração."
+                ],
+                correctIndex: 3,
+                explanation: "As escassas chuvas e temperaturas diurnas elevadas dão ao Oriente Médio uma paisagem marcadamente desértica e seca."
+            },
+            {
+                question: "4. No que respeita ao estresse hídrico no Oriente Médio, qual rio corre entre Israel, a Cisjordânia e a Jordânia, sendo foco de disputa pela água?",
+                options: [
+                    "O Rio Nilo.",
+                    "O Rio Jordão.",
+                    "O Rio Amarelo.",
+                    "O Rio Danúbio."
+                ],
+                correctIndex: 1,
+                explanation: "O rio Jordão é de importância estratégica crucial para o abastecimento de água potável e irrigação agrícola em áreas extremamente áridas daquela região."
+            },
+            {
+                question: "5. Que recurso mineral abundante sustenta as receitas económicas da maioria das nações do Golfo Pérsico?",
+                options: [
+                    "Minério de Ferro de alta qualidade.",
+                    "Cobre e Bauxita.",
+                    "Petróleo e Gás Natural.",
+                    "Carvão mineral e Urânio."
+                ],
+                correctIndex: 2,
+                explanation: "O petróleo e o gás do Oriente Médio alimentam a indústria mundial e geram enormes saldos comerciais para os países da OPEP."
+            },
+            {
+                question: "6. Qual proposta internacional em 1947 marcou a origem do moderno conflito territorial entre Palestina e Israel?",
+                options: [
+                    "O Acordo de Munique.",
+                    "O Plano de Partilha da Palestina elaborado pela ONU.",
+                    "O Tratado de Versalhes.",
+                    "A Conferência de Berlim."
+                ],
+                correctIndex: 1,
+                explanation: "A ONU propôs a divisão do território em dois Estados (um judeu e um árabe). A recusa do plano árabe e a proclamação de Israel iniciaram as guerras árabe-israelitas."
+            },
+            {
+                question: "7. A Guerra do Irão (Guerra Irão-Iraque, 1980-1988) teve entre as suas causas fundamentais:",
+                options: [
+                    "A unificação imediata das moedas financeiras de ambos os países sob o domínio do Euro.",
+                    "Disputas territoriais pela hidrovia de Shatt al-Arab e o receio iraquiano da expansão da Revolução Islâmica de 1979.",
+                    "A aliança militar de ambas as nações para invadir a Península Arábica.",
+                    "Um desastre natural que destruiu as plantações de trigo nas fronteiras mútuas."
+                ],
+                correctIndex: 1,
+                explanation: "O presidente Saddam Hussein tentou aproveitar a instabilidade pós-revolucionária no Irão para redefinir fronteiras estratégicas e travar a influência xiita radical."
+            },
+            {
+                question: "8. Em 2003, uma coligação internacional liderada pelos EUA invadiu o Iraque. Qual foi o principal pretexto utilizado na altura?",
+                options: [
+                    "Combater o avanço tecnológico da China no Golfo.",
+                    "A suposta posse e produção de armas de destruição maciça pelo regime de Saddam Hussein.",
+                    "Auxiliar o Irão a reconquistar as suas antigas fronteiras de 1980.",
+                    "Controlar os recursos de água doce provenientes do degelo das montanhas do norte."
+                ],
+                correctIndex: 1,
+                explanation: "A alegação de que o Iraque escondia arsenais químicos ou nucleares foi o pilar para legitimar a invasão militar, alegação que se revelou falsa anos mais tarde."
+            },
+            {
+                question: "9. Os Curdos são conhecidos mundialmente por ostentarem o título de:",
+                options: [
+                    "Maior império monárquico unificado que domina o comércio asiático.",
+                    "Maior nação (grupo étnico-cultural) sem Estado soberano ou território unificado próprio do mundo.",
+                    "Primeira etnia a adotar uma constituição democrática de voto eletrónico direto na Ásia.",
+                    "Grupo de investidores maioritários das companhias petrolíferas árabes."
+                ],
+                correctIndex: 1,
+                explanation: "Eles partilham cultura, língua e história comuns, mas não possuem um Estado independente soberano que os represente perante as nações globais."
+            },
+            {
+                question: "10. Atualmente, onde reside a maior parte da população Curda?",
+                options: [
+                    "Dispersa nas fronteiras entre o Egito, a Líbia e a Tunísia.",
+                    "Concentrada em ilhas vulcânicas do arquipélago das Filipinas.",
+                    "Dividida entre os territórios oficiais da Turquia, Síria, Iraque e Irão.",
+                    "Exilada na região de tundra congelada da Sibéria setentrional."
+                ],
+                correctIndex: 2,
+                explanation: "Os cerca de 30 a 40 milhões de curdos vivem distribuídos ao longo das montanhas da região do Curdistão, divididos por esses quatro governos nacionais do Oriente Médio."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = Array(quizData.length).fill(null);
+
+        function loadQuestion() {
+            const currentData = quizData[currentQuestion];
+            
+            // Atualizar Progresso
+            document.getElementById("quiz-progress").textContent = `Questão ${currentQuestion + 1} de ${quizData.length}`;
+            const progressPercent = ((currentQuestion + 1) / quizData.length) * 100;
+            document.getElementById("progress-bar").style.width = `${progressPercent}%`;
+
+            // Elementos de texto da questão
+            document.getElementById("quiz-question").textContent = currentData.question;
+            
+            const optionsContainer = document.getElementById("quiz-options");
+            optionsContainer.innerHTML = "";
+
+            // Gerar Botões de Opção
+            currentData.options.forEach((option, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.textContent = option;
+                btn.onclick = () => selectOption(idx);
+                optionsContainer.appendChild(btn);
+            });
+
+            // Gerenciar Exibição da Caixa de Explicação
+            const expContainer = document.getElementById("explanation-container");
+            expContainer.style.display = "none";
+
+            // Se o usuário já respondeu esta questão anteriormente, restaura o estado visual
+            if (userAnswers[currentQuestion] !== null) {
+                renderAnsweredState(userAnswers[currentQuestion]);
+            }
+
+            // Gerenciar estado dos botões de navegação
+            document.getElementById("prev-btn").disabled = currentQuestion === 0;
+            
+            const nextBtn = document.getElementById("next-btn");
+            if (currentQuestion === quizData.length - 1) {
+                nextBtn.textContent = "Finalizar";
+                nextBtn.classList.add("nav-btn-accent");
+            } else {
+                nextBtn.textContent = "Avançar";
+                nextBtn.classList.remove("nav-btn-accent");
+            }
+        }
+
+        function selectOption(selectedIdx) {
+            if (userAnswers[currentQuestion] !== null) return;
+
+            userAnswers[currentQuestion] = selectedIdx;
+            
+            if (selectedIdx === quizData[currentQuestion].correctIndex) {
+                score++;
+            }
+
+            renderAnsweredState(selectedIdx);
+        }
+
+        function renderAnsweredState(selectedIdx) {
+            const options = document.querySelectorAll(".option-btn");
+            const correctIdx = quizData[currentQuestion].correctIndex;
+
+            options.forEach((btn, idx) => {
+                btn.disabled = true;
+                
+                if (idx === correctIdx) {
+                    btn.classList.add("correct");
+                } else if (idx === selectedIdx) {
+                    btn.classList.add("wrong");
+                }
+            });
+
+            // Exibir Explicação
+            const expContainer = document.getElementById("explanation-container");
+            const expTitle = document.getElementById("explanation-title");
+            const expText = document.getElementById("explanation-text");
+
+            expContainer.style.display = "block";
+            
+            if (selectedIdx === correctIdx) {
+                expTitle.innerHTML = "✨ Resposta Correta!";
+                expTitle.style.color = "#065f46";
+            } else {
+                expTitle.innerHTML = "❌ Resposta Incorreta";
+                expTitle.style.color = "#991b1b";
+            }
+            expText.textContent = quizData[currentQuestion].explanation;
+        }
+
+        function nextQuestion() {
+            if (userAnswers[currentQuestion] === null) {
+                alertCustom("Por favor, selecione uma opção antes de avançar!");
+                return;
+            }
+
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadQuestion();
+            }
+        }
+
+        function showResults() {
+            document.getElementById("quiz-content").style.display = "none";
+            document.getElementById("quiz-navigation").style.display = "none";
+            
+            const resultBox = document.getElementById("result-box");
+            resultBox.style.display = "block";
+
+            const scoreDisplay = document.getElementById("score-display");
+            scoreDisplay.textContent = `${score} / ${quizData.length}`;
+
+            const feedbackMessage = document.getElementById("feedback-message");
+            const aproveitamento = (score / quizData.length) * 100;
+
+            if (aproveitamento === 100) {
+                feedbackMessage.textContent = "Excelente trabalho! Respondeu corretamente a todas as perguntas sobre a Ásia e o Oriente Médio! 🎉";
+            } else if (aproveitamento >= 70) {
+                feedbackMessage.textContent = "Muito bem! Demonstra uma excelente base teórica. Reveja os flashcards para consolidar as suas dúvidas! 👍";
+            } else {
+                feedbackMessage.textContent = "Bom esforço! Recomendamos uma leitura detalhada da aba 'Resolução do Quadro' antes de tentar novamente. 📚";
+            }
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = Array(quizData.length).fill(null);
+            
+            document.getElementById("quiz-content").style.display = "block";
+            document.getElementById("quiz-navigation").style.display = "flex";
+            document.getElementById("result-box").style.display = "none";
+
+            loadQuestion();
+        }
+
+        function alertCustom(message) {
+            const alertBox = document.createElement("div");
+            alertBox.style.position = "fixed";
+            alertBox.style.top = "20px";
+            alertBox.style.left = "50%";
+            alertBox.style.transform = "translateX(-50%)";
+            alertBox.style.backgroundColor = "var(--primary-color)";
+            alertBox.style.color = "white";
+            alertBox.style.padding = "1rem 2rem";
+            alertBox.style.borderRadius = "var(--border-radius)";
+            alertBox.style.boxShadow = "0 4px 15px rgba(0,0,0,0.2)";
+            alertBox.style.zIndex = "1000";
+            alertBox.style.transition = "opacity 0.3s ease";
+            alertBox.textContent = message;
+
+            document.body.appendChild(alertBox);
+
+            setTimeout(() => {
+                alertBox.style.opacity = "0";
+                setTimeout(() => alertBox.remove(), 300);
+            }, 2500);
+        }
+
+        // Inicializar com o Quiz inicial
+        loadQuestion();
+    </script>
+</body>
+</html>
